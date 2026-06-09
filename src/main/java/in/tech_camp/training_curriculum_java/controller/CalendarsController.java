@@ -47,7 +47,7 @@ public class CalendarsController {
     return "redirect:/";
   }
 
-  private List<Map<String, Object>> get_week() {
+  private List<Map<String, Object>> getweek() {
     List<Map<String, Object>> weekDays = new ArrayList<>();
 
     LocalDate todaysDate = LocalDate.now();
@@ -66,10 +66,13 @@ public class CalendarsController {
           }
       }
 
-      day_map.put("month", currentDate.getMonthValue());
-      day_map.put("date", currentDate.getDayOfMonth());
-      day_map.put("plans", todayPlans);
+       // 曜日番号を計算	day_map.put("month", currentDate.getMonthValue());
+      int wdayNum = (todaysDate.getDayOfWeek().getValue() + x) % 7;
 
+      daymap.put("month", currentDate.getMonthValue());
+      daymap.put("date", currentDate.getDayOfMonth());
+      daymap.put("plans", todayPlans);
+       daymap.put("wday", wdays[wdayNum]);
       weekDays.add(day_map);
     }
 
